@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Yan Ndjip</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* mise en page : en-tête + sélecteur de profil, carrousel, projets filtrables, compétences, parcours, contact */
+:root{--bg:#f5f8fa;--surface:#fff;--ink:#14283a;--muted:#52687a;--navy:#163e66;--teal:#0b756f;--line:#d6e1e9;--on:#fff;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1721;--surface:#132433;--ink:#e8f0f6;--muted:#9fb4c4;--navy:#a9d0f5;--teal:#54cfc2;--line:#28404f;--on:#08141d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1721;--surface:#132433;--ink:#e8f0f6;--muted:#9fb4c4;--navy:#a9d0f5;--teal:#54cfc2;--line:#28404f;--on:#08141d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);color:var(--navy);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.7rem;margin-bottom:18px}
+h3{font-size:1.3rem}
+button{font:600 1rem var(--body);cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 17px}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+a{color:var(--teal)}
+header{padding:36px 0 26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.role{color:var(--teal);font-weight:600;margin-bottom:8px}
+.intro{max-width:62ch;margin:16px 0;font-size:1.15rem}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);list-style:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:999px;padding:9px 18px;background:var(--teal);color:var(--on)}
+section{padding:28px 0;scroll-margin-top:10px}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;border-radius:14px;scrollbar-width:none}
+.slider figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.04)}
+figcaption{margin-top:8px;color:var(--muted)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.dots{color:var(--muted);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px;align-items:start}
+article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:11px;min-width:0;animation:rise .45s ease both}
+@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+.meta{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.tags li{font-size:.85rem;padding:2px 10px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details ul{padding:8px 0 0 20px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.95rem}
+.flow span{border:1px solid var(--teal);border-radius:8px;padding:5px 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.cols ul{list-style:none;margin-top:8px}
+.cols li{padding:8px 0;border-bottom:1px solid var(--line)}
+.time{list-style:none;border-left:2px solid var(--teal);margin-left:6px}
+.time li{position:relative;padding:0 0 18px 22px}
+.time li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.time small{display:block;color:var(--muted);font-size:.95rem}
+.contact{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px}
+.contact b{overflow-wrap:anywhere}
+footer{color:var(--muted);padding:20px 0 40px}
+dialog{margin:auto;width:min(1100px,94vw);border:0;border-radius:14px;padding:12px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(5,14,22,.82)}
+dialog img{display:block;width:100%;margin-bottom:10px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}article{animation:none}.shot img{transition:none}}
+.visuals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px;align-items:start}
+.visuals .shot img{aspect-ratio:4/5;object-fit:contain}
+.note{margin:-8px 0 14px}
+dialog img{max-height:78vh;object-fit:contain}
+.visuals video{display:block;width:100%;aspect-ratio:4/5;background:#000;border-radius:14px}
+.visuals.films{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.visuals.films video{aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tabs" role="group" aria-label="Choisir un portfolio">
+    <button type="button" id="t-developpeur" data-p="developpeur">Développeur full stack</button>
+    <button type="button" id="t-designer" data-p="designer">Designer web</button>
+  </div>
+  <p class="role" id="role"></p>
+  <h1>Ndjip Paul<br>Ernest Yan Luigy</h1>
+  <p class="intro" id="intro"></p>
+  <ul class="facts"><li>Yaoundé, Cameroun (UTC+1)</li><li>Français et anglais, courants</li><li>Disponible en télétravail</li></ul>
+  <div class="cta"><button type="button" data-go="projets">Voir les projets</button><button type="button" data-go="visuels" id="go-visuels">Visuels et vidéos</button><button type="button" data-go="contact">Me contacter</button></div>
+</header>
+<main>
+<section aria-label="Aperçu des réalisations">
+  <div class="slider" id="slider" tabindex="0"></div>
+  <div class="nav"><button type="button" id="prev">Précédent</button><span class="dots" id="count"></span><button type="button" id="play">Pause</button><button type="button" id="next">Suivant</button></div>
+</section>
+<section id="projets"><h2 id="ptitle"></h2><div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div><div class="grid" id="grid"></div></section>
+<section id="visuels" data-only="designer"><h2>Plaquette et flyer</h2><div class="visuals"><figure><button type="button" class="shot" data-zoom="img/plaquette-1.jpg" aria-label="Agrandir : Plaquette NCL Unlimited 2026, page 1 : Présentation"><img src="img/plaquette-1.jpg" alt="Plaquette NCL Unlimited 2026, page 1 : Présentation"></button><figcaption><b>Plaquette NCL Unlimited 2026</b><br>Page 1 : Présentation</figcaption></figure><figure><button type="button" class="shot" data-zoom="img/plaquette-2.jpg" aria-label="Agrandir : Plaquette NCL Unlimited 2026, page 2 : Stratégie et conseil"><img src="img/plaquette-2.jpg" alt="Plaquette NCL Unlimited 2026, page 2 : Stratégie et conseil"></button><figcaption><b>Plaquette NCL Unlimited 2026</b><br>Page 2 : Stratégie et conseil</figcaption></figure><figure><button type="button" class="shot" data-zoom="img/plaquette-3.jpg" aria-label="Agrandir : Plaquette NCL Unlimited 2026, page 3 : Mise en relation et formation"><img src="img/plaquette-3.jpg" alt="Plaquette NCL Unlimited 2026, page 3 : Mise en relation et formation"></button><figcaption><b>Plaquette NCL Unlimited 2026</b><br>Page 3 : Mise en relation et formation</figcaption></figure><figure><button type="button" class="shot" data-zoom="img/plaquette-4.jpg" aria-label="Agrandir : Plaquette NCL Unlimited 2026, page 4 : Réalisations et filiales"><img src="img/plaquette-4.jpg" alt="Plaquette NCL Unlimited 2026, page 4 : Réalisations et filiales"></button><figcaption><b>Plaquette NCL Unlimited 2026</b><br>Page 4 : Réalisations et filiales</figcaption></figure><figure><button type="button" class="shot" data-zoom="img/flyer-podcast.jpg" aria-label="Agrandir : Flyer Podcast « Nos parcours » : Annonce du premier épisode"><img src="img/flyer-podcast.jpg" alt="Flyer Podcast « Nos parcours » : Annonce du premier épisode"></button><figcaption><b>Podcast « Nos parcours »</b><br>Annonce du premier épisode</figcaption></figure></div></section>
+<section id="videos" data-only="designer"><h2>Vidéos</h2><p class="meta note">Appuyez sur lecture pour voir les vidéos.</p><div class="visuals films"><figure><video controls playsinline preload="none" poster="img/video-bain-chaud.jpg" src="videos/bain-chaud.mp4" aria-label="Vidéo BILAMA by NCL : La douche chaude"></video><figcaption><b>BILAMA by NCL</b><br>La douche chaude</figcaption></figure><figure><video controls playsinline preload="none" poster="img/video-capfinance.jpg" src="videos/capfinance.mp4" aria-label="Vidéo Capfinance Ndogpassi : Présentation de l'agence"></video><figcaption><b>Capfinance Ndogpassi</b><br>Présentation de l'agence</figcaption></figure></div></section>
+<section><h2>Compétences</h2><div class="cols" id="skills"></div></section>
+<section><h2>Parcours</h2><ol class="time" id="time"></ol></section>
+<section id="contact"><h2>Contact</h2>
+  <div class="contact"><span>E-mail : <b>khalidy421@gmail.com</b></span><button type="button" data-copy="khalidy421@gmail.com">Copier l'e-mail</button></div>
+  <div class="contact"><span>Téléphone : <b>655 73 22 67</b></span><button type="button" data-copy="655732267">Copier le numéro</button></div>
+</section>
+</main>
+<footer>Yaoundé, Cameroun</footer>
+</div>
+<dialog id="zoom"><img id="zimg" alt=""><button type="button" id="zclose">Fermer</button></dialog>
+<script>
+const P={
+campus:{n:"Campus Numérique",m:"IDAC · 2026 · Plateforme web",t:"Plateforme d'admissions et de gestion académique",d:"Conception, mise en ligne et administration du site de l'Institut Digital d'Afrique Centrale, de l'interface jusqu'à la base de données.",img:"idac",cap:"Page d'accueil du site de l'IDAC",tags:["Lovable","React","Tailwind","Supabase","PostgreSQL","GitHub","Vercel"],cat:"Plateformes",url:"https://idacexcellence.com/",
+more:["Interface en React et Tailwind, base PostgreSQL sur Supabase.","Migration complète de la base vers un projet dédié.","Comptes avec rôles et règles de sécurité d'accès (RLS), vérifiées après chaque évolution touchant les utilisateurs.","Stockage de documents : candidatures, portail, galerie, bibliothèque.","Mise en production via GitHub et Vercel, avec supervision de la disponibilité."],flow:true},
+catalogue:{n:"Catalogue de formations",m:"IDAC · 2026 · Contenus pédagogiques",t:"Guides apprenants et formateurs, en français et en anglais",d:"Production d'une bibliothèque de supports selon le référentiel pédagogique officiel de l'institut : objectifs, mises en situation professionnelle, exercices avec corrigés, quiz, glossaires et fiches de suivi.",tags:["Ingénierie pédagogique","Rédaction bilingue","Charte graphique","Illustrations originales"],cat:"Contenus",
+more:["Parcours bureautique : initiation à l'informatique, Windows, Word (4 niveaux), PowerPoint (3 niveaux).","Parcours analyse de données : Excel avancé, bases de données et SQL, nettoyage et préparation des données.","Intelligence artificielle : « Comprendre l'IA », avec schémas originaux."]},
+foot:{n:"FC.EBOLOWA",m:"Club de football féminin · 2025",t:"Site d'un club de football féminin à Yaoundé",d:"Site vitrine avec pages Membres, Tournois, Matchs et Galerie, espace de connexion et appels à rejoindre l'équipe.",img:"ebolowa",cap:"Page d'accueil du site FC.EBOLOWA",tags:["Lovable","React","Tailwind","Site vitrine"],cat:"Sites"},
+mairie:{n:"Yaoundé 7 Connect",m:"Commune d'arrondissement · 2025",t:"Site pour la Mairie de Yaoundé 7",d:"Site institutionnel présentant la mairie, ses services, ses actualités et le tourisme, avec un accès aux démarches en ligne.",img:"mairie",cap:"Page d'accueil du site Yaoundé 7 Connect",tags:["Lovable","React","Tailwind","Site institutionnel"],cat:"Sites"},
+eclat:{n:"Éclat Paris",m:"Mode et e-commerce · 2026",t:"Boutique en ligne de mode de luxe",d:"Site de commerce pour la maison de couture Maison Jacky Jos : bandeau de collection, catégories (sacs, chaussures, vêtements), inscription à la lettre d'information et service client.",img:"mode",cap:"Page d'accueil de la boutique Maison Jacky Jos",tags:["Lovable","React","Tailwind","E-commerce"],cat:"Sites"},
+bokande:{n:"BOKANDE Connect",m:"Emploi · 2026",t:"Plateforme de mise en relation candidats et entreprises",d:"Parcours séparés pour les candidats et les entreprises, profil avec score de complétion, offres d'emploi et interface en français et en anglais.",img:"bokande",cap:"Page d'accueil de BOKANDE Connect",tags:["Lovable","React","Tailwind","Plateforme multilingue"],cat:"Plateformes"},
+stock:{n:"Application de stock",t:"Gestion de stock pour Bilama",tags:["PHP","Laravel","Analyse de besoin"],cat:"Applications métier"},
+wp:{n:"Sites WordPress",m:"Kassandra Design · 2021 · Sites web",t:"Sites pour des structures variées",d:"Création de sites pour des municipalités, des centres de beauté et des stations-service, à partir de leurs besoins.",tags:["WordPress","HTML / CSS"],cat:"Sites"}
+};
+const V={
+developpeur:{role:"Développeur full stack · Plateformes web et applications métier",intro:"Je conçois des plateformes web et des applications métier, de la base de données à l'interface. Basé à Yaoundé, ingénieur en développement logiciel, je travaille en freelance.",title:"Projets",order:["campus","bokande","stock","wp"],
+stock:{m:"NCL Unlimited · 2025 · Application métier",d:"Conçue pour NCL Unlimited : analyse du besoin et conception d'une application web de gestion de stock pour son client Bilama, en tant que chargé IT."},
+time:[["Oct. 2026 – aujourd'hui","Développeur full stack en freelance"],["Juil. – oct. 2026","Technicien informatique, IDAC"],["Mai – oct. 2025","Chargé IT, NCL Unlimited SARL"],["2023","Licence en développement logiciel, UPAC"],["2021","Responsable informatique, Kassandra Design : installation d'un système d'information et de solutions digitales"]]},
+designer:{role:"Designer web et mobile · Interfaces et supports visuels",intro:"Je conçois des interfaces web claires et cohérentes, des supports visuels et des contenus pédagogiques illustrés. Basé à Yaoundé, ingénieur en développement logiciel.",title:"Créations d'interfaces et de contenus",order:["foot","mairie","eclat","catalogue"],
+time:[["Oct. 2026 – aujourd'hui","Designer web en freelance"],["2023","Stagiaire, Smook-Creative (5 mois)"],["2022","Stagiaire, Groupe K-DIS (2 mois)"]]}
+};
+const SK={developpeur:[["Développement",["React, Node.js","PHP, Laravel","SQL, PostgreSQL, Supabase","Git, GitHub, Vercel"]],["Gestion de projet",["Cadrage et planification","SDLC et méthodes Agiles","Revue et validation avant livraison","Coordination des prestataires"]]],
+designer:[["Interfaces",["Sites vitrine et e-commerce","React et Tailwind","Charte graphique"]],["Contenus et visuels",["Canva, montage vidéo","Rédaction française et anglaise","Illustrations originales","Excel avancé, reporting"]]]};
+const $=id=>document.getElementById(id);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur,filter="Tous",slide=0,playing=!still,hold=false;
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const shot=p=>`<button type="button" class="shot" data-zoom="img/${p.img}.jpg" aria-label="Agrandir : ${p.cap}"><img src="img/${p.img}.jpg" alt="${p.cap}"></button>`;
+function items(){return V[cur].order.map(k=>k==="stock"?{...P[k],...V[cur].stock}:P[k])}
+function cards(){
+  $("grid").innerHTML=items().filter(p=>filter==="Tous"||p.cat===filter).map(p=>`<article><p class="meta"><b>${p.n}</b> · ${p.m}</p><h3>${p.t}</h3>${p.img?shot(p):""}<p>${p.d}</p>${p.more?`<details><summary>Voir le détail</summary><ul>${li(p.more)}</ul>${p.flow?'<div class="flow"><span>GitHub</span>→<span>Vercel (site React)</span>→<span>Supabase : base PostgreSQL, comptes et rôles, fichiers, règles RLS</span></div>':""}</details>`:""}<ul class="tags">${li(p.tags)}</ul>${p.url?`<p><a href="${p.url}" target="_blank" rel="noopener">Visiter idacexcellence.com</a></p>`:""}</article>`).join("");
+}
+function filters(){
+  const c=["Tous",...new Set(items().map(p=>p.cat))];
+  $("filters").innerHTML=c.map(x=>`<button type="button" data-f="${x}" aria-pressed="${x===filter}">${x}</button>`).join("");
+}
+const shots=()=>items().filter(p=>p.img);
+function count(){$("count").textContent=(slide+1)+" / "+shots().length}
+function go(i){const n=shots().length;slide=(i+n)%n;const s=$("slider"),f=s.children[slide];s.scrollTo({left:f.offsetLeft-s.children[0].offsetLeft,behavior:still?"auto":"smooth"});count()}
+function show(p){
+  cur=V[p]?p:"developpeur";filter="Tous";slide=0;const v=V[cur];
+  $("role").textContent=v.role;$("intro").textContent=v.intro;$("ptitle").textContent=v.title;
+  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===cur));
+  $("slider").innerHTML=shots().map(x=>`<figure>${shot(x)}<figcaption><b>${x.n}</b> · ${x.t}</figcaption></figure>`).join("");
+  $("slider").scrollLeft=0;count();filters();cards();
+  $("skills").innerHTML=SK[cur].map(s=>`<div><h3>${s[0]}</h3><ul>${li(s[1])}</ul></div>`).join("");
+  document.querySelectorAll("[data-only]").forEach(e=>e.hidden=e.dataset.only!==cur);
+  $("go-visuels").hidden=cur!=="designer";
+  $("time").innerHTML=v.time.map(t=>`<li><small>${t[0]}</small>${t[1]}</li>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.p){show(d.p);try{history.replaceState(null,"","#"+d.p)}catch(_){}}
+  else if(d.f){filter=d.f;filters();cards()}
+  else if(d.go)$(d.go).scrollIntoView();
+  else if(d.zoom){$("zimg").src=d.zoom;$("zimg").alt=b.querySelector("img").alt;$("zoom").showModal()}
+  else if(d.copy){const t=b.textContent;const done=m=>{b.textContent=m;setTimeout(()=>b.textContent=t,1800)};
+    (navigator.clipboard?navigator.clipboard.writeText(d.copy):Promise.reject()).then(()=>done("Copié"),()=>done("Sélectionnez le texte"))}
+});
+$("zclose").onclick=()=>$("zoom").close();
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close()};
+$("prev").onclick=()=>go(slide-1);$("next").onclick=()=>go(slide+1);
+function label(){$("play").textContent=playing?"Pause":"Lecture"}
+$("play").onclick=()=>{playing=!playing;label()};label();
+const s=$("slider");
+s.onmouseenter=()=>hold=true;s.onmouseleave=()=>hold=false;
+s.addEventListener("scroll",()=>{const w=s.clientWidth+14;slide=Math.round(s.scrollLeft/w);count()},{passive:true});
+s.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();go(slide+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(slide-1)}};
+setInterval(()=>{if(playing&&!hold&&!$("zoom").open&&!document.hidden)go(slide+1)},4500);
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
