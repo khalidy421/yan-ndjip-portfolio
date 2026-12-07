@@ -171,6 +171,14 @@ html.booting{overflow:hidden}
 .cur-on,.cur-on *{cursor:none!important}
 .cur-on dialog[open],.cur-on dialog[open] *{cursor:auto!important}
 @media (prefers-reduced-motion:reduce){#boot,.cur{display:none}}
+/* photo de profil */
+.avatar{position:relative;width:118px;height:118px;margin-bottom:20px;border-radius:50%;animation-play-state:paused}
+.ready .avatar{animation-play-state:running}
+.avatar::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--teal),var(--navy),var(--teal) 60%,var(--navy),var(--teal));animation:spin 7s linear infinite}
+.avatar img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--bg)}
+@keyframes spin{to{rotate:360deg}}
+@media (min-width:900px){.avatar{width:132px;height:132px}}
+@media (prefers-reduced-motion:reduce){.avatar::before{animation:none}}
 </style>
 </head>
 <body>
@@ -185,6 +193,7 @@ html.booting{overflow:hidden}
 </div>
 <header class="hero">
   <div class="hero-main" id="hm">
+    <div class="avatar swap"><img src="profil.jpg" width="480" height="480" alt="Portrait de Ndjip Paul Ernest Yan Luigy"></div>
     <p class="role" id="role"></p>
     <h1>Ndjip Paul<br>Ernest Yan Luigy</h1>
     <p class="intro" id="intro"></p>
